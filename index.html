@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행 방 배정</title>
+<meta name="claude:search" content="여행 가는 6명을 2명씩 방 3개로 무작위 배정하는 방 배정 웹앱. 이름 6개를 적고 버튼을 누르면 이름이 섞이다가 방마다 두 명씩 나온다. 분홍, 살구, 노랑, 민트, 하늘, 보라가 섞인 파스텔톤이며 제비뽑기, 룸메이트 추첨, random room picker로도 부를 수 있다.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="방 배정">
+<meta name="theme-color" content="#fff6fa">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{color-scheme:light;margin:0;min-height:100%;background:#fff6fa;color:#4a3b63;font:16px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;overflow-x:clip}
+h1,button,.who{font-family:Jua,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:400}
+button{cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #7a5fc0;outline-offset:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pk{--b:#ffdce8;--l:#f7b3cb;--c:#7a2347}.co{--b:#ffe3d6;--l:#f9bfa6;--c:#7a3216}.ye{--b:#fff0bf;--l:#f3d678;--c:#664a00}
+.mi{--b:#d3f5e6;--l:#97dfc0;--c:#0b5440}.sk{--b:#d8ecff;--l:#a6d0f5;--c:#124a7d}.la{--b:#e7e0ff;--l:#c4b6f5;--c:#44318a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:640px;margin:0 auto;padding:36px 16px 48px}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:0 0 8px}
+.sub{margin:0 0 24px}
+#names input{width:100%;height:54px;padding:0 4px;border-radius:16px;border:2px solid var(--l);background:var(--b);color:var(--c);font:700 16px "Noto Sans KR",sans-serif;text-align:center}
+#names input::placeholder{color:var(--c);font-weight:400;opacity:1}
+#err{min-height:24px;margin:8px 0;color:#b3214f;font-size:15px}
+#go{width:100%;height:62px;border:0;border-radius:20px;background:#c9b8ff;color:#35236f;font-size:24px;box-shadow:0 5px 0 #a893ec}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 #a893ec}
+</style>
+<main>
+<h1>여행 방 배정</h1>
+<p class="sub">6명 이름을 적으면 2명씩 방이 정해져요</p>
+<div class="three" id="names">
+<input id="n1" class="pk" aria-label="1번 이름" aria-describedby="err" placeholder="1번 이름" maxlength="12" autocomplete="off">
+<input id="n2" class="co" aria-label="2번 이름" aria-describedby="err" placeholder="2번 이름" maxlength="12" autocomplete="off">
+<input id="n3" class="ye" aria-label="3번 이름" aria-describedby="err" placeholder="3번 이름" maxlength="12" autocomplete="off">
+<input id="n4" class="mi" aria-label="4번 이름" aria-describedby="err" placeholder="4번 이름" maxlength="12" autocomplete="off">
+<input id="n5" class="sk" aria-label="5번 이름" aria-describedby="err" placeholder="5번 이름" maxlength="12" autocomplete="off">
+<input id="n6" class="la" aria-label="6번 이름" aria-describedby="err" placeholder="6번 이름" maxlength="12" autocomplete="off">
+</div>
+<p id="err" aria-live="polite"></p>
+<button id="go">방 배정</button>
+<style>
+#rooms{margin-top:30px}
+.roof{display:block;width:100%;height:auto}
+.wall{background:var(--b);border:2px solid var(--l);border-top:0;border-radius:0 0 18px 18px;padding:10px 6px 16px;color:var(--c)}
+.wall b{font-size:15px}
+.who{font-size:clamp(18px,5vw,25px);line-height:1.45;min-height:2.9em;display:grid;align-content:center;overflow-wrap:anywhere}
+.pop .who{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tools{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tools button{min-height:46px;padding:0 20px;border-radius:14px;font-size:17px;border:2px solid var(--l);background:var(--b);color:var(--c)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<div class="three" id="rooms">
+<section class="pk"><svg class="roof" viewBox="0 0 120 52" aria-hidden="true"><path d="M84 8h14v28H84z" fill="var(--c)" opacity=".45"/><path d="M8 52Q2 52 6 46L54 7q6-5 12 0l48 39q4 6-2 6z" fill="var(--l)"/><circle cx="60" cy="33" r="8" fill="#fffdf5"/></svg><div class="wall"><b>1번 방</b><div class="who"><span>?</span><span>?</span></div></div></section>
+<section class="mi"><svg class="roof" viewBox="0 0 120 52" aria-hidden="true"><path d="M84 8h14v28H84z" fill="var(--c)" opacity=".45"/><path d="M8 52Q2 52 6 46L54 7q6-5 12 0l48 39q4 6-2 6z" fill="var(--l)"/><circle cx="60" cy="33" r="8" fill="#fffdf5"/></svg><div class="wall"><b>2번 방</b><div class="who"><span>?</span><span>?</span></div></div></section>
+<section class="sk"><svg class="roof" viewBox="0 0 120 52" aria-hidden="true"><path d="M84 8h14v28H84z" fill="var(--c)" opacity=".45"/><path d="M8 52Q2 52 6 46L54 7q6-5 12 0l48 39q4 6-2 6z" fill="var(--l)"/><circle cx="60" cy="33" r="8" fill="#fffdf5"/></svg><div class="wall"><b>3번 방</b><div class="who"><span>?</span><span>?</span></div></div></section>
+</div>
+<div class="tools"><button id="copy" class="ye">결과 복사</button><button id="clear" class="co">이름 지우기</button></div>
+<p id="say" class="sr" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='room-draw-v1';
+const inputs=[...document.querySelectorAll('#names input')],rooms=[...document.querySelectorAll('#rooms section')],spans=[...document.querySelectorAll('.who span')];
+let result=null,timer=null;
+const state=()=>({names:inputs.map(i=>i.value),result});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}};
+const show=a=>spans.forEach((s,i)=>s.textContent=a?a[i]:'?');
+const text=()=>[0,1,2].map(i=>`${i+1}번 방: ${result[i*2]}, ${result[i*2+1]}`).join('\n');
+const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
+const mix=x=>{const a=x.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const stop=()=>{clearInterval(timer);timer=null;$('go').textContent=result?'다시 배정':'방 배정'};
+const reset=()=>{result=null;stop();show(null);$('err').textContent='';$('say').textContent=''};
+inputs.forEach((el,k)=>{
+  el.addEventListener('input',()=>{reset();save()});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();(inputs[k+1]||$('go')).focus()}});
+});
+$('go').addEventListener('click',()=>{
+  if(timer)return;
+  const v=inputs.map(i=>i.value.trim()),e=v.findIndex(x=>!x);
+  if(e>=0){$('err').textContent='6명 이름을 모두 적어 주세요.';inputs[e].focus();return}
+  if(new Set(v).size<6){$('err').textContent='같은 이름이 있어요. 구분되게 적어 주세요.';return}
+  $('err').textContent='';
+  const final=mix(v);
+  const done=()=>{result=final;stop();show(final);rooms.forEach(r=>{r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')});$('say').textContent=text();save()};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+  $('go').textContent='섞는 중…';
+  let n=0;
+  timer=setInterval(()=>{if(++n>14)done();else show(mix(v))},90);
+});
+$('copy').addEventListener('click',async()=>{
+  if(!result){$('err').textContent='먼저 방을 배정해 주세요.';return}
+  try{await navigator.clipboard.writeText(text());$('copy').textContent='복사했어요'}catch(e){$('copy').textContent='복사가 안 돼요'}
+  setTimeout(()=>$('copy').textContent='결과 복사',1600);
+});
+$('clear').addEventListener('click',()=>{inputs.forEach(i=>i.value='');reset();save();inputs[0].focus()});
+const start=d=>{
+  let s=d&&d.names?d:null;
+  if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!s||!Array.isArray(s.names))return;
+  inputs.forEach((el,i)=>el.value=s.names[i]||'');
+  if(Array.isArray(s.result)&&s.result.length===6){result=s.result;show(result);stop()}
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(state);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
