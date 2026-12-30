@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>여행 방 배정</title>
-<meta name="claude:search" content="여행 가는 6명을 2명씩 방 3개로 무작위 배정하는 방 배정 웹앱. 이름 6개를 적고 버튼을 누르면 이름이 섞이다가 방마다 두 명씩 나온다. 분홍, 살구, 노랑, 민트, 하늘, 보라가 섞인 파스텔톤이며 제비뽑기, 룸메이트 추첨, random room picker로도 부를 수 있다.">
+<meta name="claude:search" content="여행 가는 6명의 방을 2명씩 3개로 배정해 보여 주는 웹앱. 버튼을 누르면 이름이 섞이다가 미리 한 번 추첨해 둔 결과가 나오며, 누가 눌러도 같은 결과다. 여러 색이 섞인 파스텔톤이고 룸메이트 추첨, 방 뽑기로도 부를 수 있다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="방 배정">
@@ -30,24 +30,22 @@ button{cursor:pointer;color:inherit}
 main{max-width:640px;margin:0 auto;padding:36px 16px 48px}
 h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:0 0 8px}
 .sub{margin:0 0 24px}
-#names input{width:100%;height:54px;padding:0 4px;border-radius:16px;border:2px solid var(--l);background:var(--b);color:var(--c);font:700 16px "Noto Sans KR",sans-serif;text-align:center}
-#names input::placeholder{color:var(--c);font-weight:400;opacity:1}
-#err{min-height:24px;margin:8px 0;color:#b3214f;font-size:15px}
+#names span{display:grid;place-items:center;height:54px;border-radius:16px;border:2px solid var(--l);background:var(--b);color:var(--c);font-weight:700;font-size:17px}
+#names{margin-bottom:24px}
 #go{width:100%;height:62px;border:0;border-radius:20px;background:#c9b8ff;color:#35236f;font-size:24px;box-shadow:0 5px 0 #a893ec}
 #go:active{transform:translateY(4px);box-shadow:0 1px 0 #a893ec}
 </style>
 <main>
 <h1>여행 방 배정</h1>
-<p class="sub">6명 이름을 적으면 2명씩 방이 정해져요</p>
+<p class="sub" id="sub">버튼을 누르면 2명씩 방이 정해져요</p>
 <div class="three" id="names">
-<input id="n1" class="pk" aria-label="1번 이름" aria-describedby="err" placeholder="1번 이름" maxlength="12" autocomplete="off">
-<input id="n2" class="co" aria-label="2번 이름" aria-describedby="err" placeholder="2번 이름" maxlength="12" autocomplete="off">
-<input id="n3" class="ye" aria-label="3번 이름" aria-describedby="err" placeholder="3번 이름" maxlength="12" autocomplete="off">
-<input id="n4" class="mi" aria-label="4번 이름" aria-describedby="err" placeholder="4번 이름" maxlength="12" autocomplete="off">
-<input id="n5" class="sk" aria-label="5번 이름" aria-describedby="err" placeholder="5번 이름" maxlength="12" autocomplete="off">
-<input id="n6" class="la" aria-label="6번 이름" aria-describedby="err" placeholder="6번 이름" maxlength="12" autocomplete="off">
+<span class="pk">윤미애</span>
+<span class="co">최영아</span>
+<span class="ye">이형미</span>
+<span class="mi">위은주</span>
+<span class="sk">홍구연</span>
+<span class="la">장연숙</span>
 </div>
-<p id="err" aria-live="polite"></p>
 <button id="go">방 배정</button>
 <style>
 #rooms{margin-top:30px}
@@ -59,6 +57,8 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:0 0 8px}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 .tools{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
 .tools button{min-height:46px;padding:0 20px;border-radius:14px;font-size:17px;border:2px solid var(--l);background:var(--b);color:var(--c)}
+[hidden]{display:none!important}
+#link{width:100%;height:46px;margin-top:14px;border:2px solid #c4b6f5;border-radius:14px;padding:0 12px;font-size:16px;background:#fff;color:#44318a}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <div class="three" id="rooms">
@@ -66,54 +66,43 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:0 0 8px}
 <section class="mi"><svg class="roof" viewBox="0 0 120 52" aria-hidden="true"><path d="M84 8h14v28H84z" fill="var(--c)" opacity=".45"/><path d="M8 52Q2 52 6 46L54 7q6-5 12 0l48 39q4 6-2 6z" fill="var(--l)"/><circle cx="60" cy="33" r="8" fill="#fffdf5"/></svg><div class="wall"><b>2번 방</b><div class="who"><span>?</span><span>?</span></div></div></section>
 <section class="sk"><svg class="roof" viewBox="0 0 120 52" aria-hidden="true"><path d="M84 8h14v28H84z" fill="var(--c)" opacity=".45"/><path d="M8 52Q2 52 6 46L54 7q6-5 12 0l48 39q4 6-2 6z" fill="var(--l)"/><circle cx="60" cy="33" r="8" fill="#fffdf5"/></svg><div class="wall"><b>3번 방</b><div class="who"><span>?</span><span>?</span></div></div></section>
 </div>
-<div class="tools"><button id="copy" class="ye">결과 복사</button><button id="clear" class="co">이름 지우기</button></div>
+<div class="tools" id="tools" hidden><button id="share" class="la">링크 보내기</button><button id="copy" class="ye">결과 복사</button></div>
+<input id="link" readonly hidden aria-label="앱 링크">
 <p id="say" class="sr" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='room-draw-v1';
-const inputs=[...document.querySelectorAll('#names input')],rooms=[...document.querySelectorAll('#rooms section')],spans=[...document.querySelectorAll('.who span')];
-let result=null,timer=null;
-const state=()=>({names:inputs.map(i=>i.value),result});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}};
-const show=a=>spans.forEach((s,i)=>s.textContent=a?a[i]:'?');
-const text=()=>[0,1,2].map(i=>`${i+1}번 방: ${result[i*2]}, ${result[i*2+1]}`).join('\n');
-const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
-const mix=x=>{const a=x.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const stop=()=>{clearInterval(timer);timer=null;$('go').textContent=result?'다시 배정':'방 배정'};
-const reset=()=>{result=null;stop();show(null);$('err').textContent='';$('say').textContent=''};
-inputs.forEach((el,k)=>{
-  el.addEventListener('input',()=>{reset();save()});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();(inputs[k+1]||$('go')).focus()}});
-});
+const NAMES=["윤미애", "최영아", "이형미", "위은주", "홍구연", "장연숙"];
+const RESULT=["최영아", "위은주", "이형미", "장연숙", "홍구연", "윤미애"];
+const $=i=>document.getElementById(i),KEY='room-assign-v3',URL_='https://heeje731-sketch.github.io/travel/';
+const rooms=[...document.querySelectorAll('#rooms section')],spans=[...document.querySelectorAll('.who span')];
+let busy=false,opened=false;
+const text=()=>'여행 방 배정 결과\n'+[0,1,2].map(i=>`${i+1}번 방: ${RESULT[i*2]}, ${RESULT[i*2+1]}`).join('\n');
+const show=a=>spans.forEach((s,i)=>s.textContent=a[i]);
+const mix=x=>x.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
+const lock=()=>{opened=true;show(RESULT);$('names').hidden=$('go').hidden=true;$('tools').hidden=false;$('sub').textContent='배정 완료! 누가 눌러도 같은 결과예요'};
 $('go').addEventListener('click',()=>{
-  if(timer)return;
-  const v=inputs.map(i=>i.value.trim()),e=v.findIndex(x=>!x);
-  if(e>=0){$('err').textContent='6명 이름을 모두 적어 주세요.';inputs[e].focus();return}
-  if(new Set(v).size<6){$('err').textContent='같은 이름이 있어요. 구분되게 적어 주세요.';return}
-  $('err').textContent='';
-  const final=mix(v);
-  const done=()=>{result=final;stop();show(final);rooms.forEach(r=>{r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')});$('say').textContent=text();save()};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+  if(busy)return;
+  busy=true;
+  try{localStorage.setItem(KEY,'1')}catch(e){}
+  const end=()=>{lock();rooms.forEach(r=>r.classList.add('pop'));$('say').textContent=text()};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){end();return}
   $('go').textContent='섞는 중…';
-  let n=0;
-  timer=setInterval(()=>{if(++n>14)done();else show(mix(v))},90);
+  let n=0;const timer=setInterval(()=>{if(++n>18){clearInterval(timer);end()}else show(mix(NAMES))},90);
+});
+const flash=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
+const reveal=()=>{$('link').hidden=false;$('link').value=URL_;$('link').focus();$('link').select()};
+$('share').addEventListener('click',async()=>{
+  if(navigator.share){try{await navigator.share({title:'여행 방 배정',url:URL_});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(URL_);flash($('share'),'링크를 복사했어요')}catch(e){reveal()}
 });
 $('copy').addEventListener('click',async()=>{
-  if(!result){$('err').textContent='먼저 방을 배정해 주세요.';return}
-  try{await navigator.clipboard.writeText(text());$('copy').textContent='복사했어요'}catch(e){$('copy').textContent='복사가 안 돼요'}
-  setTimeout(()=>$('copy').textContent='결과 복사',1600);
+  try{await navigator.clipboard.writeText(text()+'\n'+URL_);flash($('copy'),'복사했어요')}catch(e){reveal()}
 });
-$('clear').addEventListener('click',()=>{inputs.forEach(i=>i.value='');reset();save();inputs[0].focus()});
-const start=d=>{
-  let s=d&&d.names?d:null;
-  if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!s||!Array.isArray(s.names))return;
-  inputs.forEach((el,i)=>el.value=s.names[i]||'');
-  if(Array.isArray(s.result)&&s.result.length===6){result=s.result;show(result);stop()}
-};
+let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+const start=d=>{if(seen||(d&&d.opened))lock()};
 const hot=window.claude?.hot;
-hot?.snapshot?.(state);
+hot?.snapshot?.(()=>({opened}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
